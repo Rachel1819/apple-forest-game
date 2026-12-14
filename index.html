@@ -53,6 +53,9 @@
 <script>
 (()=>{const b=document.getElementById('startBtn');if(!b)return;b.addEventListener('click',()=>{if(typeof window.__appleForestStart==='function'){window.__appleForestStart();return;}b.textContent='森林还在加载，请稍等…';setTimeout(()=>{if(typeof window.__appleForestStart!=='function'){b.textContent='森林加载失败，请重新打开页面';const p=b.parentElement.querySelector('[data-load-error]')||document.createElement('p');p.dataset.loadError='1';p.textContent='3D 场景没有成功启动。请在 Safari 中打开游戏网址后重试。';p.style.color='#a33';b.parentElement.appendChild(p);}},1800);},{passive:true});})();
 </script>
+<script>
+(()=>{const show=(msg)=>{const b=document.getElementById('startBtn');if(b)b.textContent='3D 启动错误：'+String(msg).slice(0,90);let p=document.querySelector('[data-load-error]');if(!p&&b){p=document.createElement('p');p.dataset.loadError='1';p.style.cssText='color:#a33;font-size:14px;line-height:1.5;overflow-wrap:anywhere';b.parentElement.appendChild(p)}if(p)p.textContent='诊断信息：'+String(msg).slice(0,220)};window.addEventListener('error',e=>show(e.message||'脚本加载失败'));window.addEventListener('unhandledrejection',e=>show(e.reason?.message||e.reason||'模块加载失败'));const m=document.querySelector('script[type="module"]');if(m)m.addEventListener('error',()=>show('Three.js 模块下载或解析失败，请检查网络/CDN'));setTimeout(()=>{if(!window.__appleForestStart)show('等待 3D 模块超时（12秒），可能是 CDN 无法访问或 WebGL 初始化失败')},12000)})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const root=document.querySelector('#game');
