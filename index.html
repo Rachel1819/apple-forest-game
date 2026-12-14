@@ -174,7 +174,7 @@ ball(dog,mat(0xffffff),-.155,.865,.684,.022,.026,.012);ball(dog,mat(0xffffff),.1
 const earL=ball(dog,fur,-.30,.78,.30,.15,.30,.13),earR=ball(dog,fur,.30,.78,.30,.15,.30,.13);earL.rotation.z=-.48;earR.rotation.z=.48;
 ball(dog,cream,0,.28,.05,.30,.14,.37);
 ball(dog,bandana,0,.56,.57,.29,.105,.10);
-const scarfShape=new THREE.Shape();scarfShape.moveTo(-.20,.67);scarfShape.lineTo(.20,.67);scarfShape.lineTo(.02,.25);scarfShape.close();
+const scarfShape=new THREE.Shape();scarfShape.moveTo(-.20,.67);scarfShape.lineTo(.20,.67);scarfShape.lineTo(.02,.25);scarfShape.closePath();
 const scarf=new THREE.Mesh(new THREE.ShapeGeometry(scarfShape),bandana);scarf.position.set(0,.38,.73);scarf.castShadow=true;dog.add(scarf);
 ball(dog,pawGold,0,.77,.752,.045,.05,.018);
 const dogPack=mat(0x3c9651);box(dog,dogPack,0,.52,-.40,.32,.32,.20);box(dog,mat(0x245f3a),0,.34,-.49,.22,.06,.035);
