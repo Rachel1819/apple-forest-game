@@ -82,7 +82,7 @@
  <button id="jump" aria-label="跳跃">跳跃</button>
  <button id="commandToggle" type="button">🗣️ 中文指令</button>
  <div id="commandPanel"><strong>听中文，做动作！</strong><div class="cmds"><button data-cmd="walk">走！</button><button data-cmd="run">跑！</button><button data-cmd="jump">跳！</button><button data-cmd="stop">停！</button><button data-cmd="apple">找苹果！</button><button data-cmd="chest">打开宝箱！</button></div><small id="commandHint">先听角色说中文，再用摇杆完成动作。</small></div>
- <div id="actions"><button class="action" id="talk">和森林向导聊天</button><button class="action" id="chest">打开宝箱</button></div>
+ <div id="actions"><button class="action" id="talk">和森林向导聊天</button><button class="action" id="pandaQuest">🐼 熊猫竹子任务</button><button class="action" id="chest">打开宝箱</button></div>
  <div id="toast"></div>
 </div>
 <div id="modal"><div class="card"><div id="lessonStep">🍎 找到新词语</div><div id="word">苹果</div><div id="pinyin" class="lessonPinyin">píng guǒ</div><div id="translation">apple</div><p id="example" class="lessonExample">我喜欢吃苹果。</p><p id="challenge" class="lessonPrompt">小测验：苹果是什么意思？</p><div id="answers" class="lessonAnswers"></div><p id="feedback" class="lessonFeedback">选一个答案，看看你记住了吗？</p><button id="speak">🔊 听发音</button><button id="speakSentence">🗣️ 听例句</button><button id="continue" disabled>答对后继续探索</button></div></div>
@@ -167,6 +167,35 @@ ball(dog,fur,0,.43,0,.48,.35,.62);ball(dog,fur,0,.78,.37,.34,.32,.34);ball(dog,c
 // Village guide and locked treasure chest
 const guide=new THREE.Group();scene.add(guide);ball(guide,mat(0x8b5638),0,1.1,0,.32,.38,.27);ball(guide,skin,0,1.68,0,.27,.3,.25);ball(guide,mat(0x3b7c48),0,1.94,0,.32,.12,.3);guide.position.set(-5,0,-5);
 const chest=new THREE.Group();scene.add(chest);box(chest,mat(0x8c552b),0,.38,0,1.15,.72,.72);box(chest,mat(0xdcae45),0,.43,.38,.18,.48,.05);const chestLid=new THREE.Group();chestLid.position.set(0,.76,-.34);chest.add(chestLid);box(chestLid,mat(0xdaa943),0,0,.34,1.2,.16,.78);const treasure=ball(chest,mat(0xffd54a),0,.82,0,.23,.23,.23);treasure.material.emissive=new THREE.Color(0x8b5a00);treasure.material.emissiveIntensity=.5;treasure.visible=false;chest.position.set(4,0,-12);let chestOpened=false;
+// Chinese culture zone: bamboo grove, moon gate pavilion, red lanterns and lotus pond.
+const bambooMat=mat(0x397e45),bambooLight=mat(0x69a85b),redSilk=mat(0xc9362d),roofMat=mat(0x354c3b),jade=mat(0x8cc7a0);
+function bamboo(x,z,h=5){const g=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,h,10),bambooMat);stem.position.y=h/2;stem.castShadow=true;g.add(stem);for(let y=1;y<h;y+=.85){const ring=new THREE.Mesh(new THREE.TorusGeometry(.105,.025,6,12),bambooLight);ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring)}for(let k=0;k<4;k++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.13,.95,5),bambooLight);leaf.position.set(Math.sin(k*1.7)*.38,h*.68+Math.cos(k)*.22,Math.cos(k*1.7)*.38);leaf.rotation.z=-.9+Math.sin(k)*.3;leaf.rotation.x=.5;g.add(leaf)}g.position.set(x,0,z);scene.add(g);return g}
+for(let i=0;i<26;i++){const x=-20+(i%6)*1.65,z=-20+Math.floor(i/6)*2.05;if(Math.hypot(x+15,z+15)<3.6)continue;bamboo(x,z,4.2+(i%4)*.55)}
+// Traditional pavilion with curved-looking layered roof, red pillars and stone platform.
+const pavilion=new THREE.Group();scene.add(pavilion);pavilion.position.set(-15,0,-10);
+const stoneBase=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.7,.32,8),mat(0x9caa91));stoneBase.position.y=.16;stoneBase.scale.z=.72;stoneBase.receiveShadow=true;pavilion.add(stoneBase);
+for(const x of [-2.25,2.25])for(const z of [-1.45,1.45]){const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,3.15,10),redSilk);pillar.position.set(x,1.72,z);pillar.castShadow=true;pavilion.add(pillar)}
+const roofLower=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.1,.34,4),roofMat);roofLower.rotation.y=Math.PI/4;roofLower.position.y=3.42;roofLower.scale.z=.72;roofLower.castShadow=true;pavilion.add(roofLower);
+const roofTop=new THREE.Mesh(new THREE.ConeGeometry(2.65,.9,4),mat(0x496b4e));roofTop.rotation.y=Math.PI/4;roofTop.position.y=3.95;roofTop.scale.z=.72;pavilion.add(roofTop);
+const roofRidge=new THREE.Mesh(new THREE.BoxGeometry(3.6,.13,.13),gold);roofRidge.position.y=4.42;pavilion.add(roofRidge);
+function lantern(x,y,z){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),redSilk);body.scale.set(.78,1.12,.78);body.position.y=y;g.add(body);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.12,8),gold);cap.position.y=y+.42;g.add(cap);const tassel=new THREE.Mesh(new THREE.CylinderGeometry(.025,.018,.42,6),gold);tassel.position.y=y-.58;g.add(tassel);g.position.set(x,0,z);scene.add(g);return g}
+const lanterns=[lantern(-17.3,2.5,-11.5),lantern(-12.7,2.5,-11.5),lantern(-15,2.7,-8.5)];
+// Lotus pond with lily pads and pink blossoms.
+const pondMat=new THREE.MeshStandardMaterial({color:0x4caeb0,roughness:.18,metalness:.12,transparent:true,opacity:.86});
+const pond=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),pondMat);pond.rotation.x=-Math.PI/2;pond.position.set(-9,.035,-17);scene.add(pond);
+for(let i=0;i<8;i++){const a=i*2.4,r=1+(i%3)*.55;const pad=new THREE.Mesh(new THREE.CircleGeometry(.38,18),mat(0x4d965e));pad.rotation.x=-Math.PI/2;pad.position.set(-9+Math.cos(a)*r,.06,-17+Math.sin(a)*r);scene.add(pad);if(i%2===0){const bloom=new THREE.Mesh(new THREE.SphereGeometry(.16,12,9),mat(0xf2a4b8));bloom.position.set(pad.position.x,.2,pad.position.z);bloom.scale.y=.65;scene.add(bloom)}}
+// Panda friend and three glowing bamboo-shoot pickups.
+const panda=new THREE.Group();scene.add(panda);const pandaWhite=mat(0xf4f0df),pandaBlack=mat(0x252b29),pandaPink=mat(0xd98c88);
+ball(panda,pandaWhite,0,.72,0,.62,.58,.68);ball(panda,pandaWhite,0,1.38,.35,.48,.46,.42);
+ball(panda,pandaBlack,-.38,1.72,.26,.17,.2,.16);ball(panda,pandaBlack,.38,1.72,.26,.17,.2,.16);
+ball(panda,pandaBlack,-.19,1.43,.72,.13,.17,.07);ball(panda,pandaBlack,.19,1.43,.72,.13,.17,.07);
+ball(panda,pandaWhite,-.19,1.45,.79,.045,.055,.025);ball(panda,pandaWhite,.19,1.45,.79,.045,.055,.025);
+ball(panda,pandaBlack,0,1.28,.77,.075,.055,.055);ball(panda,pandaPink,0,1.17,.76,.11,.035,.025);
+for(const x of [-.4,.4]){const arm=ball(panda,pandaBlack,x,.72,.32,.18,.38,.2);arm.rotation.z=x*.55}
+panda.position.set(-15,0,-15);panda.scale.setScalar(1.15);
+const shoots=[];[[-12,-13],[-19,-13],[-18,-19]].forEach((p,i)=>{const g=new THREE.Group();const shoot=new THREE.Mesh(new THREE.ConeGeometry(.2,.72,7),bambooLight);shoot.position.y=.36;shoot.castShadow=true;g.add(shoot);const glow=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),new THREE.MeshBasicMaterial({color:0xa5e7a0,transparent:true,opacity:.18}));glow.position.y=.34;g.add(glow);g.position.set(p[0],.06,p[1]);scene.add(g);shoots.push({group:g,got:false,index:i})});
+let bambooCount=0,pandaTaskStarted=false,pandaTaskDone=false;
+
 // Six glowing collectible apples distributed through the forest
 const vocab=[
 {word:'苹果',pinyin:'píng guǒ',meaning:'apple',sentence:'我喜欢吃苹果。',prompt:'“苹果”是什么意思？',options:['apple','orange','banana','grape'],answer:'apple'},
@@ -188,6 +217,7 @@ document.querySelector('#speak').onclick=()=>{const v=vocab.find(x=>x.word===doc
 document.querySelector('#speakSentence').onclick=()=>{const v=vocab.find(x=>x.word===document.querySelector('#word').textContent);if(v)speak(v.sentence)};
 document.querySelector('#continue').onclick=()=>{modal.style.display='none';say('太棒了！继续探索森林吧！')};
 document.querySelector('#talk').onclick=()=>{if(girl.position.distanceTo(guide.position)<5){say(score===6?'向导：你太棒了！宝箱就在小路尽头！':'向导：请帮我找回六个苹果吧！');speak('请帮我找回六个苹果吧')}else say('找到戴绿色帽子的森林向导，靠近后再聊天！')};
+document.querySelector('#pandaQuest').onclick=()=>{if(girl.position.distanceTo(panda.position)>5.5){say('去竹林里的熊猫朋友那里，靠近它再开始任务！');speak('去竹林，找熊猫朋友。');return}if(!pandaTaskStarted){pandaTaskStarted=true;say('熊猫：你好！我饿了，可以帮我找三根竹笋吗？');speak('你好！我饿了。请帮我找三根竹笋，好吗？');document.querySelector('#pandaQuest').textContent='🥬 竹笋 '+bambooCount+' / 3';return}if(pandaTaskDone){say('熊猫：谢谢你！我们一起去看灯笼吧！');speak('谢谢你！你真是我的好朋友！');return}say('熊猫：请在竹林附近找三根发光的竹笋！');speak('请找三根竹笋。')};
 document.querySelector('#chest').onclick=()=>{const distance=girl.position.distanceTo(chest.position);if(distance>5){say('宝箱在前面！走近金色宝箱，再按这里。');speak('走近宝箱');return}if(score<6){say('还差 '+(6-score)+' 个苹果，继续寻找吧！');speak('还需要找到苹果');return}if(!chestOpened){chestOpened=true;chestLid.rotation.x=-1.18;treasure.visible=true;treasure.scale.setScalar(.01);const t0=performance.now();const pop=()=>{const p=Math.min(1,(performance.now()-t0)/650);treasure.scale.setScalar(.01+p*.99);if(p<1)requestAnimationFrame(pop)};pop();won=true;say('🎉 宝箱打开了！你找到森林宝藏啦！');speak('太棒了！你打开了宝箱，找到了宝藏！')}else say('宝藏已经找到啦！恭喜你！')};
 function setKey(k,v){keys[k]=v}
 let commandSpeedUntil=0;
@@ -211,6 +241,9 @@ addEventListener('keyup',e=>{setKey(e.key.toLowerCase(),false);setKey(e.key,fals
 function update(dt,t){const keyForward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),keySide=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);const forward=Math.abs(stickY)>.04?-stickY:keyForward,side=Math.abs(stickX)>.04?stickX:keySide;const moving=Math.abs(forward)+Math.abs(side)>0;const speed=5.2*(commandSpeedUntil>performance.now()?1.45:1);const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw);let dx=(fx*forward+rx*side)*dt*speed,dz=(fz*forward+rz*side)*dt*speed;const len=Math.hypot(dx,dz);if(len>.0){dx/=Math.max(1,len);dz/=Math.max(1,len);girl.position.x+=dx;girl.position.z+=dz;girl.rotation.y=Math.atan2(dx,-dz);girl.position.x=THREE.MathUtils.clamp(girl.position.x,-24,24);girl.position.z=THREE.MathUtils.clamp(girl.position.z,-25,20);const jumpPhase=jumpUntil>performance.now()?1-(jumpUntil-performance.now())/650:0;girl.position.y=(jumpUntil>performance.now()?Math.sin(jumpPhase*Math.PI)*1.15:0)+Math.abs(Math.sin(t*10))*.025;legL.rotation.x=Math.sin(t*11)*.5;legR.rotation.x=-Math.sin(t*11)*.5;armL.rotation.x=-Math.sin(t*11)*.3;armR.rotation.x=Math.sin(t*11)*.3}else{const idleJump=jumpUntil>performance.now()?Math.sin((1-(jumpUntil-performance.now())/650)*Math.PI)*1.15:0;girl.position.y=idleJump;legL.rotation.x=0;legR.rotation.x=0;armL.rotation.x=0;armR.rotation.x=0}
 dog.position.lerp(new THREE.Vector3(girl.position.x-.95,0,girl.position.z+1.3),Math.min(1,dt*4));dog.lookAt(girl.position.x,0,girl.position.z);dog.position.y=Math.abs(Math.sin(t*7))*.035;
 apples.forEach(a=>{if(a.got)return;a.group.rotation.y=t*.8;a.group.position.y=a.baseY+Math.sin(t*2+a.index)*.12;if(girl.position.distanceTo(a.group.position)<1.65)collect(a)});
+shoots.forEach(sh=>{if(sh.got)return;sh.group.rotation.y=t*.8;sh.group.position.y=.06+Math.sin(t*2.2+sh.index)*.1;if(girl.position.distanceTo(sh.group.position)<1.55){sh.got=true;sh.group.visible=false;bambooCount++;document.querySelector('#pandaQuest').textContent='🥬 竹笋 '+bambooCount+' / 3';say('找到竹笋 '+bambooCount+' / 3！');speak('竹笋！'+bambooCount);if(bambooCount===3&&pandaTaskStarted){pandaTaskDone=true;say('熊猫：太谢谢你啦！任务完成！');speak('太谢谢你啦！任务完成！你学会了竹笋这个词。')}}});
+panda.rotation.y=Math.sin(t*.8)*.08;
+
 const target=new THREE.Vector3(girl.position.x,1.35,girl.position.z);const desired=new THREE.Vector3(girl.position.x+Math.sin(cameraYaw)*10.5,7.2,girl.position.z+Math.cos(cameraYaw)*10.5);camera.position.lerp(desired,Math.min(1,dt*3.3));camera.lookAt(target);
 hint.style.opacity=apples.some(a=>!a.got&&girl.position.distanceTo(a.group.position)<3.4)?1:0;
 }
