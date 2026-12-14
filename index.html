@@ -32,6 +32,43 @@
 .startcard h1{font-size:30px;margin:0 0 8px}.startcard p{line-height:1.6}.startcard img{width:130px;height:130px;object-fit:cover;border-radius:22px;border:3px solid white}
 #startBtn{background:#2f7847;color:white;border:0;border-radius:18px;padding:15px 28px;font-size:18px;font-weight:900}
 @media(min-width:800px){#controls{left:28px;bottom:28px}.mission{left:28px;top:80px}#ref{right:28px;top:80px}}
+
+/* Premium visual pass: cinematic glass UI, layered depth and tactile controls */
+#game{background:linear-gradient(180deg,#8cc9df 0%,#c5e5d0 42%,#477d4b 100%)}
+#hud{background:linear-gradient(180deg,#102d2830 0%,transparent 26%,transparent 72%,#102d2820 100%)}
+.brand,.counter,.mission{background:linear-gradient(145deg,#fffef3ed,#eaf3e4df);border:1px solid #ffffffd9;backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);box-shadow:0 8px 28px #153b2b35,inset 0 1px #ffffff}
+.brand{letter-spacing:.04em;text-shadow:0 1px #fff}
+.counter{border-radius:999px;padding:10px 15px;font-variant-numeric:tabular-nums}
+.mission{border-radius:19px;box-shadow:0 10px 30px #153b2b28,inset 0 1px #fff}
+#progress{height:8px;background:#d5e1d0;box-shadow:inset 0 1px 3px #31513b30}
+#bar{background:linear-gradient(90deg,#e8a83c,#f6d36f);box-shadow:0 0 12px #e8b54c80}
+#stickBase{background:radial-gradient(circle at 32% 25%,#ffffffc9,#d8eadb88 70%);border:1px solid #ffffffed;box-shadow:0 10px 30px #102d2850,inset 0 2px 8px #fff9}
+#stickKnob{background:linear-gradient(145deg,#fff,#c8e4cd);box-shadow:0 5px 14px #173c2b50,inset 0 1px #fff}
+#jump{background:linear-gradient(145deg,#fffdf2f5,#e5f0e4f2);border:1px solid white;box-shadow:0 10px 26px #102d2850,inset 0 1px #fff}
+.action,#commandToggle{background:linear-gradient(145deg,#fffdf1f5,#e6f0e3f2);border:1px solid #fff;backdrop-filter:blur(12px);box-shadow:0 8px 24px #102d2840,inset 0 1px #fff;transition:transform .16s,filter .16s}
+.action:active,#commandToggle:active,#jump:active{transform:translateY(2px) scale(.97);filter:brightness(.96)}
+#commandToggle{background:linear-gradient(135deg,#ffe7a6,#fff4d7);color:#68451d}
+#commandPanel{background:linear-gradient(145deg,#fffef5f5,#eaf2e5f2);border:1px solid #fff;backdrop-filter:blur(18px);box-shadow:0 18px 45px #102d2850}
+#commandPanel button{background:linear-gradient(145deg,#f5f8ee,#dfeadd);box-shadow:inset 0 1px #fff,0 2px 5px #23402c18}
+#ref{border:2px solid #fff;box-shadow:0 8px 26px #102d2850}
+#toast{background:linear-gradient(135deg,#173e31f2,#285b43f2);border:1px solid #ffffff50;box-shadow:0 10px 30px #061b1580;backdrop-filter:blur(12px)}
+#modal{background:radial-gradient(ellipse at center,#102d2866,#061a16d9);backdrop-filter:blur(9px)}
+.card{background:linear-gradient(145deg,#fffef8,#f0f5e9);border:1px solid #fff;box-shadow:0 28px 90px #0008,inset 0 1px #fff}
+#word{text-shadow:0 3px 0 #f3d8c7}
+.card button{background:linear-gradient(145deg,#3f9a5d,#24663e);box-shadow:0 5px 0 #17482d,0 10px 20px #194b3038}
+#start{overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#f8e9b9 0%,#c3e3d0 36%,#578d60 100%)}
+#start:before,#start:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px)}
+#start:before{width:75vw;height:75vw;max-width:650px;max-height:650px;left:-25vw;bottom:-38vw;background:radial-gradient(circle,#f7e9b45c,transparent 68%);box-shadow:0 0 90px #f5e4aa55}
+#start:after{width:85vw;height:85vw;max-width:720px;max-height:720px;right:-35vw;top:-42vw;background:radial-gradient(circle,#e9fff15c,transparent 68%)}
+.startcard{position:relative;z-index:1;width:min(440px,100%);padding:30px 25px 26px;border-radius:30px;background:linear-gradient(145deg,#fffef2eF,#eff6e9e8);border:1px solid #ffffffed;backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 28px 90px #163e2d55,inset 0 1px #fff}
+.startcard:before{content:"森林探索 · 中文奇遇";display:block;color:#64806a;font-size:11px;font-weight:900;letter-spacing:.24em;margin-bottom:12px}
+.startcard h1{font-size:34px;letter-spacing:.04em;color:#244e36;text-shadow:0 2px #fff;margin:10px 0}
+.startcard p{color:#536d56;font-size:14px}
+.startcard img{width:148px;height:148px;border-radius:26px;border:4px solid #fff;box-shadow:0 12px 30px #315b3b45;object-fit:cover}
+#startBtn{width:100%;margin-top:8px;padding:16px 24px;border-radius:17px;background:linear-gradient(135deg,#e8a83c,#d47a32);color:#fffdf2;box-shadow:0 5px 0 #a85828,0 12px 25px #a8582845;text-shadow:0 1px #9b572c;letter-spacing:.04em}
+#startBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #a85828,0 6px 14px #a8582845}
+@media(max-width:480px){.startcard{padding:25px 20px 22px}.startcard h1{font-size:30px}.startcard img{width:132px;height:132px}}
+
 </style>
 </head>
 <body>
@@ -74,7 +111,7 @@ path([[-3,-7],[-9,-10],[-14,-8]],.75);
 const stream=new THREE.Mesh(new THREE.PlaneGeometry(7,38),water);stream.rotation.x=-Math.PI/2;stream.position.set(15,.025,-5);scene.add(stream);
 const bridge=new THREE.Mesh(new THREE.BoxGeometry(4,.24,2.1),mat(0x9b6840));bridge.position.set(12,.42,-4);bridge.castShadow=true;scene.add(bridge);
 for(let i=0;i<7;i++){const rail=new THREE.Mesh(new THREE.BoxGeometry(.14,.7,.14),bark);rail.position.set(10.1+i*.62,.78,-5.02);scene.add(rail)}
-function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.2*s,7),bark);trunk.position.y=1.1*s;trunk.castShadow=true;g.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry((1.05-j*.12)*s,1),j%2?leaf1:leaf2);crown.position.set(0,(2.15+j*.68)*s,0);crown.castShadow=true;g.add(crown)}g.position.set(x,0,z);scene.add(g)}
+function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.2*s,7),bark);trunk.position.y=1.1*s;trunk.castShadow=true;g.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.SphereGeometry((1.02-j*.1)*s,18,14),j%2?leaf1:leaf2);crown.position.set(0,(2.15+j*.68)*s,0);crown.scale.set(1,.92,1);crown.castShadow=true;g.add(crown);for(let q=0;q<3;q++){const cluster=new THREE.Mesh(new THREE.SphereGeometry(.48*s,12,10),q%2?leaf2:leaf1);cluster.position.set(Math.cos(q*2.1)*.62*s,(2.45+j*.5)*s,Math.sin(q*2.1)*.62*s);cluster.castShadow=true;g.add(cluster)}}g.position.set(x,0,z);scene.add(g)}
 for(let i=0;i<66;i++){let a=i*2.399,r=11+(i%8)*2.4,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<5&&z>-16&&z<16)continue;if(Math.abs(x-15)<5&&z>-24&&z<14)continue;tree(x,z,.72+(i%4)*.13)}
 // Richer forest dressing: layered shrubs, fern-like leaves, flowers and fallen logs
 const shrubMat=[mat(0x2d7041),mat(0x438b4d),mat(0x5a9b56)];
@@ -87,7 +124,19 @@ for(let i=0;i<70;i++){const x=Math.sin(i*12.37)*21,z=Math.cos(i*7.13)*23;if(Math
 for(let i=0;i<22;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+(i%3)*.12,0),stone);rock.position.set(Math.sin(i*4.2)*18,.12,Math.cos(i*2.8)*19);rock.scale.y=.55;rock.castShadow=true;scene.add(rock)}
 // Distant green hills and a small waterfall landmark
 for(let i=0;i<9;i++){const hill=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),mat(i%2?0x609d60:0x78ad68));hill.scale.set(7+i%3,3+i%2,5);hill.position.set(-30+i*8,-1,-38-(i%3)*4);scene.add(hill)}
+
 const falls=new THREE.Mesh(new THREE.PlaneGeometry(3,8),water);falls.position.set(19,4,-26);scene.add(falls);
+// Cinematic atmosphere: warm sun, soft cloud layers, distant mist and floating pollen.
+const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(2.2,24,18),new THREE.MeshBasicMaterial({color:0xffedbd}));
+sunDisc.position.set(-24,23,-42);scene.add(sunDisc);
+const sunHalo=new THREE.Mesh(new THREE.SphereGeometry(3.5,24,18),new THREE.MeshBasicMaterial({color:0xffe5a2,transparent:true,opacity:.12,depthWrite:false}));
+sunHalo.position.copy(sunDisc.position);scene.add(sunHalo);
+const cloudMat=new THREE.MeshStandardMaterial({color:0xf7fff2,roughness:1,transparent:true,opacity:.78});
+for(let i=0;i<8;i++){const cloud=new THREE.Group();for(let j=0;j<4;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),cloudMat);puff.position.set((j-1.5)*1.25,Math.sin(j*1.7)*.22,Math.cos(j*1.3)*.25);puff.scale.set(1.5,.48,.72);cloud.add(puff)}cloud.position.set(-30+i*9,15+(i%3)*2,-35-(i%2)*13);cloud.scale.setScalar(.8+(i%3)*.17);scene.add(cloud)}
+const pollen=[];
+const pollenMat=new THREE.MeshBasicMaterial({color:0xffe7a0,transparent:true,opacity:.8});
+for(let i=0;i<34;i++){const mote=new THREE.Mesh(new THREE.SphereGeometry(.035+(i%3)*.012,7,6),pollenMat);mote.position.set(Math.sin(i*8.13)*22,.7+(i%8)*.48,Math.cos(i*4.71)*23);scene.add(mote);pollen.push({mesh:mote,phase:i*.73})}
+
 // Character: explorer girl with brown hair, blue goggles, teal outfit and green backpack
 const girl=new THREE.Group();scene.add(girl);
 const skin=mat(0xf1c49a),hair=mat(0x59351f),shirt=mat(0x238b83),pants=mat(0x345d67),blue=mat(0x45bde0),pack=mat(0x3e9b50),white=mat(0xfff4dc),shoe=mat(0x4c493d);
@@ -165,7 +214,7 @@ apples.forEach(a=>{if(a.got)return;a.group.rotation.y=t*.8;a.group.position.y=a.
 const target=new THREE.Vector3(girl.position.x,1.35,girl.position.z);const desired=new THREE.Vector3(girl.position.x+Math.sin(cameraYaw)*10.5,7.2,girl.position.z+Math.cos(cameraYaw)*10.5);camera.position.lerp(desired,Math.min(1,dt*3.3));camera.lookAt(target);
 hint.style.opacity=apples.some(a=>!a.got&&girl.position.distanceTo(a.group.position)<3.4)?1:0;
 }
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;if(started)update(dt,t);renderer.render(scene,camera)}animate();
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;if(started)update(dt,t);pollen.forEach(p=>{p.mesh.position.y=.9+Math.sin(t*.65+p.phase)*.42;p.mesh.position.x+=Math.sin(t*.24+p.phase)*.0009});cloudsDummy();renderer.render(scene,camera)}function cloudsDummy(){}animate();
 window.__appleForestStart=()=>{if(started)return;started=true;document.querySelector('#start').style.display='none';say('出发吧！用摇杆探索森林，靠近苹果就能收集！');speak('欢迎来到苹果森林')};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
 </script>
