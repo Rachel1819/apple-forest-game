@@ -53,9 +53,9 @@ const root=document.querySelector('#game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9d9e8);scene.fog=new THREE.Fog(0xa9d9e8,28,78);
 const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,140);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;root.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe9f8ff,0x49683b,2.0));
-const sun=new THREE.DirectionalLight(0xfff1d2,2.2);sun.position.set(-12,24,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xfff1d2,2.2);sun.position.set(-12,24,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
 const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
 const grass=mat(0x62a957),darkGrass=mat(0x3e8247),bark=mat(0x765039),leaf1=mat(0x267247),leaf2=mat(0x3b9657),stone=mat(0x9baf9a),water=new THREE.MeshStandardMaterial({color:0x55c7df,roughness:.22,metalness:.08,transparent:true,opacity:.85});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(110,110,1,1),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
@@ -67,6 +67,14 @@ const bridge=new THREE.Mesh(new THREE.BoxGeometry(4,.24,2.1),mat(0x9b6840));brid
 for(let i=0;i<7;i++){const rail=new THREE.Mesh(new THREE.BoxGeometry(.14,.7,.14),bark);rail.position.set(10.1+i*.62,.78,-5.02);scene.add(rail)}
 function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.34*s,2.2*s,7),bark);trunk.position.y=1.1*s;trunk.castShadow=true;g.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry((1.05-j*.12)*s,1),j%2?leaf1:leaf2);crown.position.set(0,(2.15+j*.68)*s,0);crown.castShadow=true;g.add(crown)}g.position.set(x,0,z);scene.add(g)}
 for(let i=0;i<66;i++){let a=i*2.399,r=11+(i%8)*2.4,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<5&&z>-16&&z<16)continue;if(Math.abs(x-15)<5&&z>-24&&z<14)continue;tree(x,z,.72+(i%4)*.13)}
+// Richer forest dressing: layered shrubs, fern-like leaves, flowers and fallen logs
+const shrubMat=[mat(0x2d7041),mat(0x438b4d),mat(0x5a9b56)];
+const flowerMats=[mat(0xffdf86),mat(0xffa9b8),mat(0xf3f0dc),mat(0xb7a6f5)];
+function shrub(x,z,scale=1){const g=new THREE.Group();for(let k=0;k<5;k++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.34,12,9),shrubMat[k%3]);leaf.position.set((Math.random()-.5)*.55,.28+(k%2)*.15,(Math.random()-.5)*.5);leaf.scale.set(1,.8,1.2);leaf.castShadow=true;g.add(leaf)}g.scale.setScalar(scale);g.position.set(x,0,z);scene.add(g)}
+function flower(x,z,idx){const g=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.025,.28,6),darkGrass);stem.position.y=.14;g.add(stem);const bloom=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),flowerMats[idx%4]);bloom.position.y=.31;bloom.scale.set(1,.65,1);g.add(bloom);g.position.set(x,0,z);scene.add(g)}
+function fern(x,z,scale=1){const g=new THREE.Group();for(let k=0;k<7;k++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.13,.9,5),shrubMat[k%3]);leaf.position.set(Math.sin(k*.9)*.25,.35,Math.cos(k*.9)*.25);leaf.rotation.z=-.7+Math.sin(k)*.22;leaf.rotation.x=Math.cos(k)*.5;leaf.castShadow=true;g.add(leaf)}g.scale.setScalar(scale);g.position.set(x,0,z);scene.add(g)}
+for(let i=0;i<48;i++){const a=i*2.17,r=7+(i%9)*2.1,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<3.8&&z>-17&&z<16)continue;if(Math.abs(x-15)<4&&z>-24&&z<14)continue;shrub(x,z,.65+(i%4)*.18);if(i%3===0)fern(x+1,z-.5,.8+(i%2)*.2)}
+for(let i=0;i<70;i++){const x=Math.sin(i*12.37)*21,z=Math.cos(i*7.13)*23;if(Math.abs(x)<3.2&&z>-17&&z<16)continue;flower(x,z,i)}
 for(let i=0;i<22;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+(i%3)*.12,0),stone);rock.position.set(Math.sin(i*4.2)*18,.12,Math.cos(i*2.8)*19);rock.scale.y=.55;rock.castShadow=true;scene.add(rock)}
 // Distant green hills and a small waterfall landmark
 for(let i=0;i<9;i++){const hill=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),mat(i%2?0x609d60:0x78ad68));hill.scale.set(7+i%3,3+i%2,5);hill.position.set(-30+i*8,-1,-38-(i%3)*4);scene.add(hill)}
@@ -84,6 +92,16 @@ box(girl,pack,0,1.3,-.31,.42,.52,.2);box(girl,mat(0x225d3c),0,1.1,-.43,.28,.18,.
 const armL=ball(girl,skin,-.49,1.32,0,.12,.37,.13),armR=ball(girl,skin,.49,1.32,0,.12,.37,.13);
 const legL=ball(girl,pants,-.18,.42,0,.14,.34,.15),legR=ball(girl,pants,.18,.42,0,.14,.34,.15);
 ball(girl,shoe,-.18,.12,.08,.19,.11,.28);ball(girl,shoe,.18,.12,.08,.19,.11,.28);
+// Character polish: expressive face, layered fringe, hair strands, outfit seams and backpack details
+const darkEye=mat(0x30251f),cheek=mat(0xe99a88),trim=mat(0x164f4c),gold=mat(0xe6b94e);
+ball(girl,darkEye,-.115,1.91,.575,.035,.052,.025);ball(girl,darkEye,.115,1.91,.575,.035,.052,.025);
+ball(girl,white,-.125,1.93,.598,.012,.016,.009);ball(girl,white,.105,1.93,.598,.012,.016,.009);
+ball(girl,cheek,-.22,1.82,.52,.055,.025,.018);ball(girl,cheek,.22,1.82,.52,.055,.025,.018);
+const smile=new THREE.Mesh(new THREE.TorusGeometry(.055,.012,6,14,Math.PI),mat(0x9c5146));smile.position.set(0,1.79,.565);smile.rotation.z=Math.PI;girl.add(smile);
+for(let k=0;k<5;k++){const strand=ball(girl,hair,-.29+k*.145,2.12+Math.sin(k*.8)*.045,.18,.055,.22,.075);strand.rotation.z=-.18+k*.09}
+box(girl,trim,0,1.48,.285,.3,.055,.025);box(girl,gold,0,1.45,.305,.09,.06,.025);
+box(girl,mat(0x2b7d43),-.17,1.32,-.43,.08,.3,.035);box(girl,mat(0x2b7d43),.17,1.32,-.43,.08,.3,.035);
+ball(girl,gold,0,1.17,-.445,.07,.07,.025);
 girl.position.set(0,0,8);
 // Puppy companion
 const dog=new THREE.Group();scene.add(dog);const fur=mat(0xc99552),cream=mat(0xf0d8ae),nose=mat(0x3b3029);
