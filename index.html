@@ -117,7 +117,7 @@ const dog=new THREE.Group();scene.add(dog);const fur=mat(0xc99552),cream=mat(0xf
 ball(dog,fur,0,.43,0,.48,.35,.62);ball(dog,fur,0,.78,.37,.34,.32,.34);ball(dog,cream,0,.67,.65,.22,.13,.13);ball(dog,nose,0,.69,.77,.07,.055,.05);ball(dog,fur,-.25,1.04,.32,.12,.25,.13);ball(dog,fur,.25,1.04,.32,.12,.25,.13);ball(dog,cream,0,.28,.05,.34,.16,.4);dog.position.set(-1,0,9.3);
 // Village guide and locked treasure chest
 const guide=new THREE.Group();scene.add(guide);ball(guide,mat(0x8b5638),0,1.1,0,.32,.38,.27);ball(guide,skin,0,1.68,0,.27,.3,.25);ball(guide,mat(0x3b7c48),0,1.94,0,.32,.12,.3);guide.position.set(-5,0,-5);
-const chest=new THREE.Group();scene.add(chest);box(chest,mat(0x8c552b),0,.38,0,1.15,.72,.72);box(chest,mat(0xdcae45),0,.43,.38,.18,.48,.05);box(chest,mat(0xdaa943),0,.76,0,1.2,.16,.78);chest.position.set(4,0,-12);
+const chest=new THREE.Group();scene.add(chest);box(chest,mat(0x8c552b),0,.38,0,1.15,.72,.72);box(chest,mat(0xdcae45),0,.43,.38,.18,.48,.05);const chestLid=new THREE.Group();chestLid.position.set(0,.76,-.34);chest.add(chestLid);box(chestLid,mat(0xdaa943),0,0,.34,1.2,.16,.78);const treasure=ball(chest,mat(0xffd54a),0,.82,0,.23,.23,.23);treasure.material.emissive=new THREE.Color(0x8b5a00);treasure.material.emissiveIntensity=.5;treasure.visible=false;chest.position.set(4,0,-12);let chestOpened=false;
 // Six glowing collectible apples distributed through the forest
 const vocab=[
 {word:'苹果',pinyin:'píng guǒ',meaning:'apple',sentence:'我喜欢吃苹果。',prompt:'“苹果”是什么意思？',options:['apple','orange','banana','grape'],answer:'apple'},
@@ -139,7 +139,7 @@ document.querySelector('#speak').onclick=()=>{const v=vocab.find(x=>x.word===doc
 document.querySelector('#speakSentence').onclick=()=>{const v=vocab.find(x=>x.word===document.querySelector('#word').textContent);if(v)speak(v.sentence)};
 document.querySelector('#continue').onclick=()=>{modal.style.display='none';say('太棒了！继续探索森林吧！')};
 document.querySelector('#talk').onclick=()=>{if(girl.position.distanceTo(guide.position)<5){say(score===6?'向导：你太棒了！宝箱就在小路尽头！':'向导：请帮我找回六个苹果吧！');speak('请帮我找回六个苹果吧')}else say('找到戴绿色帽子的森林向导，靠近后再聊天！')};
-document.querySelector('#chest').onclick=()=>{if(girl.position.distanceTo(chest.position)>4){say('沿着小路找到森林宝箱！');return}if(score<6){say('宝箱还锁着，再找 '+(6-score)+' 个苹果！')}else if(!won){won=true;say('🎉 宝箱打开啦！你完成了森林任务！');speak('恭喜你，完成任务')}else say('宝藏已经是你的啦！')};
+document.querySelector('#chest').onclick=()=>{const distance=girl.position.distanceTo(chest.position);if(distance>5){say('宝箱在前面！走近金色宝箱，再按这里。');speak('走近宝箱');return}if(score<6){say('还差 '+(6-score)+' 个苹果，继续寻找吧！');speak('还需要找到苹果');return}if(!chestOpened){chestOpened=true;chestLid.rotation.x=-1.18;treasure.visible=true;treasure.scale.setScalar(.01);const t0=performance.now();const pop=()=>{const p=Math.min(1,(performance.now()-t0)/650);treasure.scale.setScalar(.01+p*.99);if(p<1)requestAnimationFrame(pop)};pop();won=true;say('🎉 宝箱打开了！你找到森林宝藏啦！');speak('太棒了！你打开了宝箱，找到了宝藏！')}else say('宝藏已经找到啦！恭喜你！')};
 function setKey(k,v){keys[k]=v}
 let commandSpeedUntil=0;
 const commandPanel=document.querySelector('#commandPanel');
